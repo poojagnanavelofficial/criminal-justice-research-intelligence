@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15152a">
+<meta name="description" content="An evidence desk for studying prison occupancy and undertrial detention in Tamil Nadu and southern India.">
+<title>Justice Research Desk</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparisons</a>
+<header class="mast wrap">
+ <a class="brand" href="./"><span aria-hidden="true" class="mark"></span><span>Justice Research Desk</span></a>
+ <nav aria-label="Research desk"><a href="#compare">Compare</a><a href="#sources">Sources</a><button type="button" id="openBrief">Brief <span id="pinCount">0</span></button></nav>
+</header>
+<main class="wrap">
+ <div class="edition"><span>CRIMINAL JUSTICE RESEARCH INTELLIGENCE</span><span>TAMIL NADU &amp; SOUTHERN INDIA</span></div>
+ <section class="lead" aria-labelledby="reportTitle">
+  <div><p class="caption">PRISON RESEARCH · 31 DECEMBER 2024</p><h1 id="reportTitle" tabindex="-1">How full are<br>Tamil Nadu’s prisons?</h1><p class="dek" id="leadText"></p><a href="#compare" class="lead-link">Explore the evidence</a></div>
+  <figure class="feature">
+   <figcaption>100 places, at a glance</figcaption>
+   <div class="feature-grid">
+    <div class="dots-panel"><div id="occupancyDots" class="occupancy-dots" aria-hidden="true"></div><div class="dot-key"><span><i></i> Occupied</span><span><i></i> Unfilled</span></div></div>
+    <div id="featurePlot" class="feature-options" role="group" aria-label="Select a prison group"></div>
+   </div>
+   <p id="featureNote" aria-live="polite"></p>
+  </figure>
+ </section>
+ <section class="compare" id="compare" aria-labelledby="compareTitle">
+  <div class="section-head"><div><p class="caption">THE COMPARISON</p><h2 id="compareTitle">Read the numbers</h2></div><a id="csv" href="prison-snapshot.csv" class="secondary" download>Download data</a></div>
+  <div class="desk">
+   <div class="plot-card">
+    <div class="controls">
+     <fieldset><legend>Measure</legend><div class="choices"><label><input type="radio" name="metric" value="occupancy" checked><span>Occupancy</span></label><label><input type="radio" name="metric" value="undertrial"><span>Undertrial share</span></label></div></fieldset>
+     <label for="scope">Compare<select id="scope"><option value="south">Southern India</option><option value="all">All states &amp; UTs</option><option value="types">Tamil Nadu jail types</option></select></label>
+     <label for="year">Snapshot<select id="year"><option value="2024">31 Dec 2024</option><option value="2022">31 Dec 2022</option></select></label>
+    </div>
+    <p id="chartHint" class="chart-hint"></p><div id="plot" aria-label="Jurisdiction comparison"></div>
+   </div>
+   <article class="inspector" aria-labelledby="inspectionTitle">
+    <p class="caption">EVIDENCE NOTE</p><h3 id="inspectionTitle" tabindex="-1"></h3>
+    <div id="inspection" aria-live="polite"></div>
+    <button type="button" class="primary" id="pin">Save to brief</button>
+   </article>
+  </div>
+ </section>
+ <section class="sources" id="sources" aria-labelledby="sourcesTitle">
+  <div class="section-head"><div><p class="caption">SOURCE REGISTER</p><h2 id="sourcesTitle">Follow the figures</h2></div></div>
+  <div id="sourceList" class="source-list"></div>
+  <div class="method"><h3>What these figures measure</h3><p>Occupancy divides the number of people in prison by reported capacity. Undertrial share divides the undertrial count by the total number of people in prison. Both are year-end snapshots. State totals can mask differences between prisons, and undertrial shares do not measure how long people have waited or why they remain in custody.</p></div>
+ </section>
+</main>
+<dialog id="briefDialog"><div class="dialog-head"><div><p class="caption">RESEARCH NOTES</p><h2>Your brief</h2></div><button type="button" class="secondary" id="closeBrief">Close</button></div><p class="muted">Each saved note includes its calculation and source. Saved on this device.</p><ul id="briefList"></ul><button type="button" class="primary" id="downloadBrief">Download brief</button></dialog>
+</body>
+</html>
